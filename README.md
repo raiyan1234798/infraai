@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# AI Smart Infrastructure Monitoring Platform
+## Firebase Spark Zero-Cost Implementation
 
-## Getting Started
+### 🚀 Overview
+Nexus AI is a next-generation smart infrastructure monitoring platform built with Next.js App Router, TailwindCSS, and Firebase. It features a complete simulation engine to emulate dynamic real-world IoT telemetry instantly, requiring zero initial configuration or hardware.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 🏗️ Directory Structure
+```
+root/
+├── src/
+│   ├── app/
+│   │   ├── admin/page.js         # Command Center
+│   │   ├── analytics/page.js     # Predictions & Metrics
+│   │   ├── complaints/page.js    # Public Issue Reports
+│   │   ├── issues/page.js        # Incident Management
+│   │   ├── login/page.js         # Authentication Portal
+│   │   ├── map/page.js           # Live Geospatial Map View
+│   │   ├── layout.js             # Global Layout & Providers
+│   │   ├── page.js               # Main Real-time Dashboard
+│   │   ├── globals.css           # Global Theme & Glassmorphism
+│   ├── components/               # UI Components (Sidebar, TopNav, Map, Wrapper)
+│   ├── context/                  # React Context (AuthContext)
+│   ├── lib/                      # Business Logic
+│   │   ├── firebase.js           # Firebase Client Initialization
+│   │   ├── dataService.js        # Unified Data Service (Real Firestore vs Emulated)
+├── firebase.json                 # Next.js Web Frameworks Firebase Integration
+├── tailwind.config.js            # Tailwind Theme Definition
+├── .env.local.example            # Environment variables template
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### ⚙️ Quick Start (Zero-Cost Mock Mode)
+The application has been explicitly designed to fall back into a **Simulated Hardware Mode** automatically if Firebase credentials are omitted or explicitly left as `dummy-api-key`. This allows it to function entirely offline or for quick demo evaluations.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. **Install Dependencies**
+Ensure you have `npm` and `node` installed. Run:
+```bash
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Run the Development Server**
+```bash
+npm run dev
+```
 
-## Learn More
+3. **Access the Application**
+Go to `http://localhost:3000`. You will be redirected to `/login`. Use **any email and password** to access the dashboard.
+*Hint: Log in with an email containing the word "admin" (e.g., admin@nexus.ai) to gain elevated Command Center features in the sidebar.*
 
-To learn more about Next.js, take a look at the following resources:
+### ☁️ Production Deployment (Firebase Spark)
+To transition from the simulated engine to real cloud infrastructure:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a project in [Firebase Console](https://console.firebase.google.com/).
+2. Enable **Firestore Database** and **Authentication** (Email/Password).
+3. Copy your Web App SDK keys and rename `.env.local.example` to `.env.local` with the real credentials.
+4. Add the appropriate indexes if necessary when warned in the console during usage.
+5. Deploy using the Firebase CLI:
+```bash
+npm i -g firebase-tools
+firebase login
+firebase use --add  # Select your project
+firebase deploy
+```
+*Note: Firebase's Next.js web frameworks integration will automatically build and deploy your app.*
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 🛠️ Architecture Highlights
+* **Zero-Cost Prediction Engine:** Client-side rule evaluation processes incoming telemetry without incurring cloud function or API costs.
+* **Intelligent Data Layer (`dataService.js`):** Transparently abstracts data calls allowing hot-swapping between the high-performance local Event Emitter (for mocks) and standard Firebase real-time listeners.
+* **Glassmorphism UI:** Complete dark mode configuration built with TailwindCSS utility classes directly to reduce CSS payload sizes.
+* **Dynamic Loading:** Leaflet map elements are strictly imported with `ssr: false` in `next/dynamic` to prevent hydration mismatches and window object references on the server.
